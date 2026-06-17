@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7e8d6" />
+  <meta name="description" content="Трогательный интерактивный подарок для мамы" />
+  <title>С Днем Рождения, мама ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-scene="intro">
+  <div class="ambient ambient--a" aria-hidden="true"></div>
+  <div class="ambient ambient--b" aria-hidden="true"></div>
+  <div class="ambient ambient--c" aria-hidden="true"></div>
+
+  <div class="background-orbs" aria-hidden="true">
+    <span class="orb orb--one"></span>
+    <span class="orb orb--two"></span>
+    <span class="orb orb--three"></span>
+  </div>
+
+  <div class="particle-field" id="particleField" aria-hidden="true"></div>
+  <div class="star-field" id="starField" aria-hidden="true"></div>
+
+  <canvas id="fireworksCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="brand-mark">❤</span>
+      <div class="brand-copy">
+        <strong>Подарок для мамы</strong>
+        <span>Сделано с любовью</span>
+      </div>
+    </div>
+    <div class="topbar__actions">
+      <span class="status-chip" id="micStatusChip">Микрофон: ожидаем</span>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true">Музыка: вкл</button>
+    </div>
+  </header>
+
+  <main class="app" id="app">
+    <section class="scene scene--intro is-active" data-scene="intro" aria-label="Экран приветствия">
+      <div class="scene__content intro-card glass-panel">
+        <p class="eyebrow reveal-item">Для самой любимой мамы</p>
+        <h1 class="hero-title reveal-item">С Днем Рождения, мама <span>❤️</span></h1>
+        <p class="hero-subtitle reveal-item">Сегодня для тебя приготовлен особенный подарок</p>
+        <p class="hero-copy reveal-item">Этот подарок сделан с любовью двумя людьми, которые любят тебя больше всего ❤️</p>
+        <div class="intro-actions reveal-item">
+          <button class="primary-btn" id="openGiftBtn" type="button">Открыть подарок</button>
+          <p class="hint-text">Нажми и позволь этому вечеру начаться</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--cake" data-scene="cake" aria-label="Экран с тортом">
+      <div class="scene__content cake-layout">
+        <div class="scene-head glass-panel">
+          <p class="eyebrow">Нежный момент для желания</p>
+          <h2 class="scene-title">Задуй свечи и загадай желание ❤️</h2>
+          <p class="scene-copy">Мы попросим микрофон, чтобы услышать твое дыхание и помочь свечам погаснуть.</p>
+        </div>
+
+        <div class="cake-stage" aria-label="Праздничный торт">
+          <div class="cake-glow"></div>
+          <div class="cake" id="cake">
+            <svg class="cake-art" viewBox="0 0 800 640" role="img" aria-label="Трехъярусный праздничный торт" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="cakePlateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fffefc" />
+                  <stop offset="46%" stop-color="#f8eadc" />
+                  <stop offset="100%" stop-color="#ead4bb" />
+                </linearGradient>
+                <linearGradient id="cakeStandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#b57d25" />
+                  <stop offset="24%" stop-color="#fae8a4" />
+                  <stop offset="52%" stop-color="#e6c15f" />
+                  <stop offset="78%" stop-color="#f8e3a7" />
+                  <stop offset="100%" stop-color="#9c661d" />
+                </linearGradient>
+                <linearGradient id="tierBottomGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#a93f5b" />
+                  <stop offset="14%" stop-color="#c84f6a" />
+                  <stop offset="48%" stop-color="#da7088" />
+                  <stop offset="84%" stop-color="#c84f6a" />
+                  <stop offset="100%" stop-color="#983450" />
+                </linearGradient>
+                <linearGradient id="tierMiddleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fffdf9" />
+                  <stop offset="24%" stop-color="#fff8f2" />
+                  <stop offset="72%" stop-color="#f5e5d2" />
+                  <stop offset="100%" stop-color="#ead7be" />
+                </linearGradient>
+                <linearGradient id="tierTopGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f8dbe6" />
+                  <stop offset="22%" stop-color="#fff5f8" />
+                  <stop offset="62%" stop-color="#efd5df" />
+                  <stop offset="100%" stop-color="#deb3c3" />
+                </linearGradient>
+                <linearGradient id="creamRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fff2c7" />
+                  <stop offset="24%" stop-color="#f2d171" />
+                  <stop offset="52%" stop-color="#fff5d8" />
+                  <stop offset="76%" stop-color="#e4b44d" />
+                  <stop offset="100%" stop-color="#f7e29f" />
+                </linearGradient>
+                <radialGradient id="plateGlow" cx="50%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="42%" stop-color="#f5e1cc" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#e0c4a3" stop-opacity="0.7" />
+                </radialGradient>
+                <radialGradient id="shineGrad" cx="32%" cy="24%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+                <filter id="cakeShadow" x="-20%" y="-20%" width="140%" height="160%">
+                  <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#6f4631" flood-opacity="0.26" />
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.22" />
+                </filter>
+                <filter id="softHighlight" x="-20%" y="-20%" width="140%" height="160%">
+                  <feGaussianBlur stdDeviation="10" />
+                </filter>
+              </defs>
+
+              <ellipse cx="400" cy="560" rx="250" ry="48" fill="url(#plateGlow)" opacity="0.96" />
+              <ellipse cx="400" cy="552" rx="190" ry="24" fill="#ffffff" opacity="0.35" filter="url(#softHighlight)" />
+              <g filter="url(#cakeShadow)">
+                <ellipse cx="400" cy="530" rx="252" ry="42" fill="#8a5e46" opacity="0.16" filter="url(#softHighlight)" />
+                <ellipse cx="400" cy="532" rx="248" ry="40" fill="url(#cakePlateGrad)" />
+                <rect x="184" y="492" width="432" height="30" rx="15" fill="url(#cakeStandGrad)" />
+                <rect x="205" y="486" width="390" height="9" rx="4.5" fill="#fff7df" opacity="0.52" />
+
+                <ellipse cx="400" cy="476" rx="248" ry="54" fill="#764655" opacity="0.20" filter="url(#softHighlight)" />
+                <path d="M156 300 C156 254 644 254 644 300 L644 474 C644 520 156 520 156 474 Z" fill="url(#tierBottomGrad)" />
+                <ellipse cx="400" cy="300" rx="244" ry="64" fill="url(#tierTopGrad)" opacity="0.98" />
+                <ellipse cx="400" cy="474" rx="244" ry="64" fill="#6d3341" opacity="0.20" />
+                <path d="M164 298 C216 264 584 264 636 298" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="8" stroke-linecap="round" />
+                <path d="M184 290 C230 278 570 278 616 290" fill="none" stroke="url(#creamRibbonGrad)" stroke-width="12" stroke-linecap="round" opacity="0.92" />
+                <path d="M202 354 C272 332 332 332 400 354 C468 376 528 376 598 354" fill="none" stroke="url(#creamRibbonGrad)" stroke-width="12" stroke-linecap="round" opacity="0.96" />
+                <g fill="#f9e19a" opacity="0.92">
+                  <circle cx="222" cy="354" r="5" />
+                  <circle cx="258" cy="354" r="5" />
+                  <circle cx="294" cy="354" r="5" />
+                  <circle cx="330" cy="354" r="5" />
+                  <circle cx="366" cy="354" r="5" />
+                  <circle cx="402" cy="354" r="5" />
+                  <circle cx="438" cy="354" r="5" />
+                  <circle cx="474" cy="354" r="5" />
+                  <circle cx="510" cy="354" r="5" />
+                  <circle cx="546" cy="354" r="5" />
+                  <circle cx="582" cy="354" r="5" />
+                </g>
+                <ellipse cx="242" cy="362" rx="34" ry="18" fill="#ffffff" opacity="0.18" />
+                <ellipse cx="558" cy="364" rx="38" ry="20" fill="#ffffff" opacity="0.14" />
+
+                <ellipse cx="400" cy="298" rx="140" ry="34" fill="#5f3a46" opacity="0.18" filter="url(#softHighlight)" />
+                <path d="M260 180 C260 146 540 146 540 180 L540 300 C540 334 260 334 260 300 Z" fill="url(#tierMiddleGrad)" />
+                <ellipse cx="400" cy="180" rx="140" ry="36" fill="url(#tierMiddleGrad)" />
+                <ellipse cx="400" cy="300" rx="140" ry="36" fill="#7d5a40" opacity="0.14" />
+                <path d="M260 180 C294 154 506 154 540 180" fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="7" stroke-linecap="round" />
+                <path d="M272 190 C298 214 320 214 342 190 C364 214 386 214 408 190 C430 214 452 214 474 190 C496 214 518 214 540 190" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="14" stroke-linecap="round" opacity="0.95" />
+                <g fill="#f1c66b" opacity="0.92">
+                  <circle cx="322" cy="212" r="4.7" />
+                  <circle cx="346" cy="212" r="4.7" />
+                  <circle cx="370" cy="212" r="4.7" />
+                  <circle cx="394" cy="212" r="4.7" />
+                  <circle cx="418" cy="212" r="4.7" />
+                  <circle cx="442" cy="212" r="4.7" />
+                  <circle cx="466" cy="212" r="4.7" />
+                </g>
+                <ellipse cx="348" cy="202" rx="42" ry="14" fill="#ffffff" opacity="0.2" />
+                <ellipse cx="452" cy="202" rx="42" ry="14" fill="#ffffff" opacity="0.16" />
+
+                <ellipse cx="400" cy="178" rx="118" ry="30" fill="#5a3948" opacity="0.20" filter="url(#softHighlight)" />
+                <path d="M282 88 C282 60 518 60 518 88 L518 180 C518 208 282 208 282 180 Z" fill="url(#tierTopGrad)" />
+                <ellipse cx="400" cy="88" rx="118" ry="30" fill="url(#tierTopGrad)" />
+                <ellipse cx="400" cy="180" rx="118" ry="30" fill="#7a505d" opacity="0.12" />
+                <path d="M282 88 C300 66 500 66 518 88" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" />
+                <path d="M288 96 C304 116 322 116 340 96 C358 116 376 116 394 96 C412 116 430 116 448 96 C466 116 484 116 502 96 C510 110 516 112 518 96" fill="none" stroke="#ffffff" stroke-opacity="0.95" stroke-width="12" stroke-linecap="round" opacity="0.95" />
+                <g fill="#f4cf7b" opacity="0.95">
+                  <circle cx="352" cy="112" r="4" />
+                  <circle cx="376" cy="112" r="4" />
+                  <circle cx="400" cy="112" r="4" />
+                  <circle cx="424" cy="112" r="4" />
+                  <circle cx="448" cy="112" r="4" />
+                </g>
+                <ellipse cx="370" cy="108" rx="28" ry="10" fill="#ffffff" opacity="0.24" />
+                <ellipse cx="430" cy="108" rx="28" ry="10" fill="#ffffff" opacity="0.18" />
+
+                <ellipse cx="305" cy="396" rx="36" ry="130" fill="#ffffff" opacity="0.18" filter="url(#softHighlight)" />
+                <ellipse cx="490" cy="220" rx="28" ry="92" fill="#ffffff" opacity="0.14" filter="url(#softHighlight)" />
+                <ellipse cx="430" cy="136" rx="30" ry="44" fill="#ffffff" opacity="0.16" filter="url(#softHighlight)" />
+              </g>
+            </svg>
+            <div class="candles" id="candles">
+              <button class="candle" type="button" data-index="0" aria-label="Свеча 1"><span class="candle__body"></span><span class="candle__flame"></span><span class="candle__glow"></span></button>
+              <button class="candle" type="button" data-index="1" aria-label="Свеча 2"><span class="candle__body"></span><span class="candle__flame"></span><span class="candle__glow"></span></button>
+              <button class="candle" type="button" data-index="2" aria-label="Свеча 3"><span class="candle__body"></span><span class="candle__flame"></span><span class="candle__glow"></span></button>
+              <button class="candle" type="button" data-index="3" aria-label="Свеча 4"><span class="candle__body"></span><span class="candle__flame"></span><span class="candle__glow"></span></button>
+              <button class="candle" type="button" data-index="4" aria-label="Свеча 5"><span class="candle__body"></span><span class="candle__flame"></span><span class="candle__glow"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="micro-panel glass-panel">
+          <p class="micro-panel__title" id="micStatusText">Мы ждем разрешение на микрофон, чтобы услышать твое дыхание.</p>
+          <button class="ghost-btn hidden" id="manualBlowBtn" type="button">Не слышно? Погаси свечи касанием</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--gift" data-scene="gift" aria-label="Праздничная сцена">
+      <div class="scene__content gift-layout">
+        <div class="scene-head glass-panel">
+          <p class="eyebrow">Праздничный всплеск</p>
+          <h2 class="scene-title" id="birthdayMessage">С Днем Рождения, мама! ❤️</h2>
+          <p class="scene-copy" id="wishMessage">Желание загадано... ✨</p>
+          <p class="scene-copy" id="openLetterMessage">Теперь открой наше письмо ❤️</p>
+        </div>
+
+        <div class="envelope-stage" id="envelopeStage">
+          <p class="envelope-caption">У нас есть для тебя письмо ❤️</p>
+          <button class="envelope" id="envelopeButton" type="button" aria-label="Открыть письмо">
+            <span class="envelope__back"></span>
+            <span class="envelope__paper"></span>
+            <span class="envelope__flap envelope__flap--top"></span>
+            <span class="envelope__flap envelope__flap--front"></span>
+            <span class="envelope__seal"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--letter" data-scene="letter" aria-label="Письмо">
+      <div class="scene__content letter-layout">
+        <div class="letter-panel glass-panel">
+          <p class="eyebrow">Самые главные слова</p>
+          <div class="paper letter-paper">
+            <pre class="letter-text" id="letterText"></pre>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--gallery" data-scene="gallery" aria-label="Галерея фотографий">
+      <div class="scene__content gallery-layout">
+        <div class="scene-head glass-panel">
+          <p class="eyebrow">Наши семейные моменты</p>
+          <h2 class="scene-title">Фотографии, в которых живет тепло</h2>
+        </div>
+
+        <div class="gallery-shell glass-panel">
+          <div class="gallery-frame" id="galleryFrame">
+            <div class="gallery-track" id="galleryTrack"></div>
+            <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" type="button" aria-label="Предыдущая фотография">‹</button>
+            <button class="gallery-arrow gallery-arrow--next" id="galleryNext" type="button" aria-label="Следующая фотография">›</button>
+          </div>
+          <div class="gallery-footer">
+            <div class="gallery-dots" id="galleryDots" aria-label="Навигация по фото"></div>
+            <button class="primary-btn primary-btn--soft" id="toFinalBtn" type="button">Показать финал</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--final" data-scene="final" aria-label="Финальный экран">
+      <div class="scene__content final-layout">
+        <div class="scene-head glass-panel">
+          <p class="eyebrow">Последний аккорд</p>
+          <h2 class="scene-title final-title">Спасибо за каждый день, который ты даришь нашей семье ❤️</h2>
+          <p class="scene-copy final-subtitle">Мы тебя очень любим</p>
+        </div>
+
+        <button class="heart-button" id="heartButton" type="button" aria-label="Подарить еще одно сердечко">❤</button>
+
+        <div class="final-lines" id="finalLines" aria-live="polite">
+          <p class="final-line final-line--one">С любовью, Айзере и Муратбек ❤️</p>
+          <p class="final-line final-line--two">Спасибо за то, что ты наша мама ❤️</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">
+      Для этого подарка нужен JavaScript. Включи его, чтобы увидеть все анимации.
+    </div>
+  </noscript>
+</body>
+</html>
